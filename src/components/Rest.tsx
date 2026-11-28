@@ -137,9 +137,9 @@ export function Skills() {
 const GAL = [
   { cx: 26, top: '10vh', h: 'min(34vh, 52vw)', ar: 4 / 3, r: -3, sp: 0.9, z: 3 },
   { cx: 66, top: '24vh', h: 'min(40vh, 60vw)', ar: 4 / 3, r: 2, sp: -0.55, z: 2 },
-  { cx: 80, top: '62vh', h: 'min(26vh, 40vw)', ar: 16 / 9, r: -2, sp: 1.25, z: 4 },
+  { cx: 80, top: '62vh', h: 'min(42vh, 56vw)', ar: 3 / 4, r: -2, sp: 1.25, z: 4 },
   { cx: 34, top: '78vh', h: 'min(32vh, 48vw)', ar: 4 / 3, r: 3, sp: -0.8, z: 3 },
-  { cx: 58, top: '112vh', h: 'min(28vh, 44vw)', ar: 16 / 9, r: -2, sp: 0.6, z: 2 },
+  { cx: 58, top: '118vh', h: 'min(28vh, 44vw)', ar: 16 / 9, r: -2, sp: 0.6, z: 2 },
 ]
 
 export function Gallery() {
@@ -180,7 +180,7 @@ export function Gallery() {
             <div className="gallery__frame" style={{ height: g.h, aspectRatio: g.ar, ['--r' as string]: `${g.r}deg` }}>
               <Photo file={p.file} label={p.label} dark />
             </div>
-            <figcaption>{p.label}</figcaption>
+            <figcaption>{'href' in p && p.href ? <a href={p.href} target="_blank" rel="noreferrer">{p.label} ↗</a> : p.label}</figcaption>
           </figure>
         )
       })}

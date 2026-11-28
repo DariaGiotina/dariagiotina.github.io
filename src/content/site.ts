@@ -338,7 +338,7 @@ export const gallery = {
   photos: [
     { file: 'gallery-1.jpg', label: 'At the office' },
     { file: 'gallery-2.jpg', label: 'ROV lab · Thessaloniki' },
-    { file: 'gallery-3.jpg', label: 'Game jam team, drawn by our artist' },
+    { file: 'gallery-3.jpg', label: 'Neural Concept Expert Bootcamp · Munich', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7532446780844630016/' },
     { file: 'gallery-4.jpg', label: 'KDP gathering · Bonn' },
     { file: 'gallery-5.jpg', label: 'Building Kintsugi' },
   ],
