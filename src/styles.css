@@ -269,8 +269,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .phone .abstain { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 10px; font-weight: 500; color: var(--body); }
 .v-rov { height: 420px; padding: 0; }
 .v-rov .frame { position: absolute; left: 40px; top: 80px; width: 250px; height: 170px; border: 1.4px solid var(--ink); border-radius: 8px; }
-.v-rov .bb { position: absolute; border: 1.5px dashed var(--accent); }
-.v-rov .bb small { position: absolute; top: -18px; left: 0; font-size: 9px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.v-rov .v-rov__box { position: absolute; border: 1.5px dashed var(--accent); }
+.v-rov .v-rov__box small { position: absolute; top: -18px; left: 0; font-size: 9px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .v-rov .count { position: absolute; right: 12px; top: 8px; font-size: 11px; font-weight: 600; }
 .draw path, .draw rect, .draw circle { stroke-dasharray: 800; stroke-dashoffset: 800; transition: stroke-dashoffset 2s var(--ease); }
 .in .draw path, .in .draw rect, .in .draw circle { stroke-dashoffset: 0; }

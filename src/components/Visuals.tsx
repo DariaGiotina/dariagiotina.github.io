@@ -31,9 +31,9 @@ function Rov() {
       <div className="frame">
         <span className="count">count: 2</span>
         <div style={{ position: 'absolute', left: 30, top: 40 }}>{fish}</div>
-        <div className="bb" style={{ left: 22, top: 34, width: 76, height: 40 }}><small>fish 0.93</small></div>
+        <div className="v-rov__box" style={{ left: 22, top: 34, width: 76, height: 40 }}><small>fish 0.93</small></div>
         <div style={{ position: 'absolute', left: 140, top: 95 }}>{fish}</div>
-        <div className="bb" style={{ left: 132, top: 89, width: 76, height: 40 }}><small>fish 0.88</small></div>
+        <div className="v-rov__box" style={{ left: 132, top: 89, width: 76, height: 40 }}><small>fish 0.88</small></div>
       </div>
       <span className="v-cap" style={{ position: 'absolute', left: 80, top: 270 }}>YOLOv8 fish counting</span>
       <svg className="draw" style={{ position: 'absolute', left: 345, top: 90 }} width="210" height="150" viewBox="0 0 210 150" fill="none">
