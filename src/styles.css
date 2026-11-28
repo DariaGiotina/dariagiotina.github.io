@@ -274,28 +274,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .v-rov .count { position: absolute; right: 12px; top: 8px; font-size: 11px; font-weight: 600; }
 .draw path, .draw rect, .draw circle { stroke-dasharray: 800; stroke-dashoffset: 800; transition: stroke-dashoffset 2s var(--ease); }
 .in .draw path, .in .draw rect, .in .draw circle { stroke-dashoffset: 0; }
-.v-browser { height: 420px; }
-.v-browser .bar { height: 40px; background: var(--canvas); display: flex; align-items: center; gap: 6px; padding: 0 18px; position: relative; }
-.v-browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.v-browser .url { position: absolute; left: 50%; translate: -50% 0; background: var(--card); border-radius: 999px; padding: 4px 14px; font-size: 11px; color: var(--muted); }
-.v-browser h5 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 22px 32px 14px; }
-.v-browser .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 0 32px; }
-.v-browser .cal i { height: 50px; border-radius: 8px; background: var(--canvas); transition: background 0.5s var(--ease) var(--d); }
-.in .v-browser .cal i.on { background: rgba(122, 52, 80, 0.85); }
-.v-shops { height: 420px; }
-.v-shops .win { position: absolute; width: 400px; height: 290px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow-lg); overflow: hidden; transition: translate 0.6s var(--ease); }
-.v-shops .win:first-child { left: 20px; top: 20px; }
-.v-shops .win:last-child { left: 180px; top: 120px; }
-.v-shops:hover .win:first-child { translate: -10px -8px; }
-.v-shops:hover .win:last-child { translate: 10px 8px; }
-.v-shops .win > i { display: block; height: 32px; background: var(--canvas); }
-.v-shops h6 { font-family: var(--serif); font-weight: 400; font-size: 20px; margin: 14px 20px; }
-.v-shops .items { display: flex; gap: 14px; padding: 0 20px; }
-.v-shops .items div { flex: 1; }
-.v-shops .items u { display: block; height: 110px; border-radius: 10px; background: var(--tint); }
-.v-shops .items s { display: block; height: 8px; width: 70%; border-radius: 4px; background: var(--line); margin-top: 12px; }
-.v-shops .items em { display: block; height: 8px; width: 40%; border-radius: 4px; background: var(--ink); margin-top: 8px; }
-.v-shops .win:last-child .items em { background: var(--accent); }
 .v-shot .print { background: var(--card); border-radius: 6px; box-shadow: var(--shadow-lg); padding: 20px 20px 14px; }
 .v-shot .photo { height: 340px; background: linear-gradient(180deg, #cfc6c8, #978d90); }
 .v-shot .chip-live { position: absolute; left: 36px; top: 36px; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--card); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }

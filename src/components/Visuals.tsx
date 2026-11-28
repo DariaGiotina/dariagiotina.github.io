@@ -4,6 +4,9 @@ import type { Project } from '../content/site'
 import { ui } from '../content/site'
 import { useLang } from '../i18n'
 import { Photo } from './Photo'
+import { BookingDemo } from './demos/BookingDemo'
+import { ShopDemo } from './demos/ShopDemo'
+import './demos/demos.css'
 
 function PhoneDemo() {
   const { t } = useLang()
@@ -44,28 +47,6 @@ function Rov() {
       <span className="label" style={{ position: 'absolute', left: 405, top: 302, margin: 0 }}>pH · leak · rain</span>
     </div>
   )
-}
-
-function Browser() {
-  const on = new Set([1, 2, 8, 9, 12, 15, 16, 22, 23, 26])
-  return (
-    <div className="v v-card v-browser">
-      <div className="bar"><i /><i /><i /><span className="url">venues.app/dashboard</span></div>
-      <h5>Bookings · March</h5>
-      <div className="cal">{Array.from({ length: 28 }, (_, i) => <i key={i} className={on.has(i) ? 'on' : ''} style={{ ['--d' as string]: `${i * 0.03}s` }} />)}</div>
-    </div>
-  )
-}
-
-function Shops() {
-  const win = (title: string) => (
-    <div className="win">
-      <i />
-      <h6>{title}</h6>
-      <div className="items">{[0, 1, 2].map((k) => <div key={k}><u /><s /><em /></div>)}</div>
-    </div>
-  )
-  return <div className="v v-shops">{win('ASP.NET Core storefront')}{win('Express + EJS shop')}</div>
 }
 
 /** Silent looping clip: loads only when near the screen, pauses when off-screen, poster only for reduced motion. */
@@ -154,8 +135,8 @@ export function Visual({ p }: { p: Project }) {
   switch (p.visual) {
     case 'phone': return <PhoneDemo />
     case 'rov': return <Rov />
-    case 'browser': return <Browser />
-    case 'shops': return <Shops />
+    case 'browser': return <BookingDemo />
+    case 'shops': return <ShopDemo />
     case 'shot': return <Shot p={p} />
     case 'boss': return <Boss p={p} />
   }
