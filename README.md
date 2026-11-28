@@ -24,7 +24,7 @@ Edit all text in `src/content/site.ts` (English + Romanian). Drop photos into `p
 
 ## Deploy
 
-Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). One-time setup: repo **Settings → Pages → Source: GitHub Actions**. The site will be at https://dariagiotina.github.io/Personal-cv-website/
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). One-time setup: repo **Settings → Pages → Source: GitHub Actions**. The repo is named `dariagiotina.github.io`, so the site is at https://dariagiotina.github.io/
 
 ## Stack
 

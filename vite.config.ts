@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Served from https://dariagiotina.github.io/Personal-cv-website/ on GitHub Pages
-export default defineConfig(({ command }) => ({
+// Served from the root of https://dariagiotina.github.io/ (repo named dariagiotina.github.io).
+// If you add a custom domain later, nothing here needs to change.
+export default defineConfig({
   plugins: [react()],
-  base: command === 'build' ? '/Personal-cv-website/' : '/',
-}))
+  base: '/',
+})
