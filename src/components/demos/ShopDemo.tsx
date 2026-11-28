@@ -4,8 +4,8 @@ import { useLang } from '../../i18n'
 import { DemoFrame } from './Frame'
 
 /* Two working copies of the storefronts, with their own styles and seeded catalogues:
-   - Glamour Glow (ASP.NET Core 8): bag, coupons and orders, using the same rules as CartService
-     (free shipping from $50 after discount, $5.99 otherwise, 8% tax, coupon minimums).
+   - Glamour Glow (ASP.NET Core 8): bag and orders, using the same rules as CartService
+     (free shipping from $50, $5.99 otherwise, 8% tax).
    - Blush & Bow (Express 5 + EJS): catalogue, category filter, accent-insensitive search and the
      product page. Its cart was still "coming soon" in the real app, so the button stays disabled here too. */
 
@@ -17,11 +17,6 @@ const GG: GGProduct[] = [
   { id: 3, name: 'Dewy Glow Setting Spray', brand: 'Glamour Glow', emoji: '💦', price: 18.9, rating: 4, badge: 'new' },
   { id: 8, name: 'Moonlight Highlighter', brand: 'Glamour Glow', emoji: '🌙', price: 36, sale: 10, rating: 4.9, badge: 'sale' },
 ]
-const COUPONS: Record<string, { type: 'percentage' | 'fixed'; value: number; min: number }> = {
-  GLOW10: { type: 'percentage', value: 10, min: 30 },
-  BEAUTY20: { type: 'percentage', value: 20, min: 60 },
-  SAVE5: { type: 'fixed', value: 5, min: 25 },
-}
 const FREE_SHIPPING = 50
 const SHIPPING = 5.99
 const TAX = 0.08
@@ -30,25 +25,20 @@ const usd = (n: number) => `$${n.toFixed(2)}`
 const stars = (r: number) => '★★★★★'.slice(0, Math.round(r)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(r))
 
 type Line = { id: number; qty: number }
-type Order = { no: number; lines: Line[]; total: number; discount: number; code: string | null }
+type Order = { no: number; lines: Line[]; total: number }
 
-function totals(lines: Line[], code: string | null) {
+function totals(lines: Line[]) {
   const subtotal = lines.reduce((s, l) => s + priceOf(GG.find((p) => p.id === l.id)!) * l.qty, 0)
-  const c = code ? COUPONS[code] : null
-  const valid = c && subtotal >= c.min ? c : null
-  const discount = valid ? Math.min(valid.type === 'percentage' ? Math.round(subtotal * valid.value) / 100 : valid.value, subtotal) : 0
-  const after = Math.max(0, subtotal - discount)
-  const shipping = lines.length && after < FREE_SHIPPING ? SHIPPING : 0
-  const tax = after * TAX
-  return { subtotal, discount, valid: !!valid, shipping, tax, total: after + shipping + tax, items: lines.reduce((s, l) => s + l.qty, 0) }
+  const shipping = lines.length && subtotal < FREE_SHIPPING ? SHIPPING : 0
+  const tax = subtotal * TAX
+  return { subtotal, shipping, tax, total: subtotal + shipping + tax, items: lines.reduce((s, l) => s + l.qty, 0) }
 }
 
 type SetGG = (s: Partial<GGState> | ((p: GGState) => Partial<GGState>)) => void
 
 function GlamourGlow({ state, set }: { state: GGState; set: SetGG }) {
-  const { view, lines, code, msg, added, order, busy } = state
-  const [input, setInput] = useState('')
-  const sum = totals(lines, code)
+  const { view, lines, added, order, busy } = state
+  const sum = totals(lines)
 
   function add(id: number) {
     set((p) => ({
@@ -60,23 +50,14 @@ function GlamourGlow({ state, set }: { state: GGState; set: SetGG }) {
   function qty(id: number, q: number) {
     set((p) => ({ lines: q <= 0 ? p.lines.filter((l) => l.id !== id) : p.lines.map((l) => (l.id === id ? { ...l, qty: Math.min(10, q) } : l)) }))
   }
-  function apply() {
-    const k = input.trim().toUpperCase()
-    const c = COUPONS[k]
-    if (!k) return
-    if (!c) { set({ msg: { ok: false, text: 'This coupon code is not valid.' } }); return }
-    if (sum.subtotal < c.min) { set({ msg: { ok: false, text: `Coupon ${k} needs a minimum order of ${usd(c.min)}.` } }); return }
-    set({ code: k, msg: { ok: true, text: `Coupon ${k} applied: ${c.type === 'percentage' ? `${c.value}% off` : `${usd(c.value)} off`}.` } })
-    setInput('')
-  }
   function checkout() {
     set({ busy: true })
-    setTimeout(() => set({ busy: false, view: 'done', order: { no: 1000 + Math.floor(Math.random() * 9000), lines, total: sum.total, discount: sum.discount, code: sum.valid ? code : null }, lines: [], code: null, msg: null }), 800)
+    setTimeout(() => set({ busy: false, view: 'done', order: { no: 1000 + Math.floor(Math.random() * 9000), lines, total: sum.total }, lines: [] }), 800)
   }
 
   return (
     <div className="gg">
-      <div className="gg-announce">🎀 FREE SHIPPING on orders over $50 <span>|</span> 💝 Use code <strong>GLOW10</strong> for 10% off!</div>
+      <div className="gg-announce">FREE SHIPPING on orders over $50</div>
       <header className="gg-header">
         <button type="button" className="gg-logo" onClick={() => set({ view: 'shop' })}><span>💄</span> Glamour Glow</button>
         <nav className="gg-links"><a>Home</a><a className={view === 'shop' ? 'active' : ''} onClick={() => set({ view: 'shop' })}>Shop</a><a>About</a></nav>
@@ -150,15 +131,8 @@ function GlamourGlow({ state, set }: { state: GGState; set: SetGG }) {
               <div className="cart-summary">
                 <h2>Order Summary 📋</h2>
                 <div className="summary-row"><span>Subtotal ({sum.items} items)</span><span>{usd(sum.subtotal)}</span></div>
-                {sum.discount > 0 && <div className="summary-row"><span>Coupon {code}</span><span>−{usd(sum.discount)}</span></div>}
                 <div className="summary-row"><span>Shipping</span><span className={sum.shipping === 0 ? 'free-shipping' : ''}>{sum.shipping === 0 ? 'FREE 🎉' : usd(sum.shipping)}</span></div>
                 <div className="summary-row"><span>Estimated Tax</span><span>{usd(sum.tax)}</span></div>
-                <form className="coupon-form" onSubmit={(e) => { e.preventDefault(); apply() }}>
-                  <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Coupon code..." aria-label="Coupon code" />
-                  <button type="submit" className="btn btn-outline btn-sm">Apply</button>
-                </form>
-                {code && !sum.valid && <p className="gg-msg bad">Coupon {code} needs {usd(COUPONS[code].min)}+ to apply.</p>}
-                {msg && <p className={`gg-msg ${msg.ok ? 'good' : 'bad'}`}>{msg.text}</p>}
                 <div className="summary-row summary-total"><span>Total</span><span>{usd(sum.total)}</span></div>
                 <button type="button" className="btn btn-primary gg-checkout" disabled={busy} onClick={checkout}>{busy ? 'Placing order…' : 'Proceed to Checkout 💳'}</button>
                 <button type="button" className="continue-shopping" onClick={() => set({ view: 'shop' })}>← Continue Shopping</button>
@@ -178,7 +152,6 @@ function GlamourGlow({ state, set }: { state: GGState; set: SetGG }) {
               const p = GG.find((x) => x.id === l.id)!
               return <li key={l.id}><span>{p.emoji} {p.name} × {l.qty}</span><span>{usd(priceOf(p) * l.qty)}</span></li>
             })}
-            {order.discount > 0 && <li><span>Coupon {order.code}</span><span>−{usd(order.discount)}</span></li>}
             <li className="tot"><span>Total paid</span><span>{usd(order.total)}</span></li>
           </ul>
           <p className="gg-small">Saved to your order history in Profile. Stock was checked for every item before placing it.</p>
@@ -189,8 +162,8 @@ function GlamourGlow({ state, set }: { state: GGState; set: SetGG }) {
   )
 }
 
-type GGState = { view: 'shop' | 'cart' | 'done'; lines: Line[]; code: string | null; msg: { ok: boolean; text: string } | null; added: number | null; order: Order | null; busy: boolean }
-const GG_INIT: GGState = { view: 'shop', lines: [], code: null, msg: null, added: null, order: null, busy: false }
+type GGState = { view: 'shop' | 'cart' | 'done'; lines: Line[]; added: number | null; order: Order | null; busy: boolean }
+const GG_INIT: GGState = { view: 'shop', lines: [], added: null, order: null, busy: false }
 
 // ---------- Blush & Bow ----------
 type BBProduct = { slug: string; name: string; category: string; emoji: string; priceCents: number; stock: number; description: string; specs: Record<string, string>; delivery: string[]; supplier: string }
@@ -294,7 +267,7 @@ function BlushBow({ state, set }: { state: BBState; set: (s: Partial<BBState>) =
 // ---------- Window ----------
 export function ShopDemo() {
   const { t } = useLang()
-  const [tab, setTab] = useState<'gg' | 'bb'>('gg')
+  const [tab, setTab] = useState<'gg' | 'bb'>('bb')
   const [gg, setGG] = useState<GGState>(GG_INIT)
   const [bb, setBB] = useState<BBState>(BB_INIT)
   const setG: SetGG = (s) => setGG((p) => ({ ...p, ...(typeof s === 'function' ? s(p) : s) }))
@@ -302,7 +275,7 @@ export function ShopDemo() {
 
   const isGG = tab === 'gg'
   const step = isGG
-    ? gg.view === 'done' ? 3 : gg.lines.length && gg.code ? 2 : gg.lines.length ? 1 : 0
+    ? gg.view === 'done' ? 2 : gg.lines.length ? 1 : 0
     : bb.open ? 2 : bb.touched ? 1 : 0
   const url = isGG
     ? `localhost:5001/Home/${gg.view === 'shop' ? 'Shop' : gg.view === 'cart' ? 'Cart' : 'Profile'}`
@@ -311,13 +284,13 @@ export function ShopDemo() {
   return (
     <DemoFrame
       hint={t(isGG ? ui.demoShopHint : ui.demoBrowseHint)}
-      tabs={[{ key: 'gg', icon: '💄', label: 'Glamour Glow' }, { key: 'bb', icon: '🎀', label: 'Blush & Bow' }]}
+      tabs={[{ key: 'bb', icon: '🎀', label: 'Blush & Bow' }, { key: 'gg', icon: '💄', label: 'Glamour Glow' }]}
       tab={tab}
       onTab={(k) => setTab(k as 'gg' | 'bb')}
       url={url}
       view={isGG ? gg.view : `${bb.open}`}
       onReset={() => (isGG ? setGG(GG_INIT) : setBB(BB_INIT))}
-      steps={isGG ? [t(ui.demoStepBag), t(ui.demoStepCoupon), t(ui.demoStepCheckout), t(ui.demoStepOrder)] : [t(ui.demoStepBrowse), t(ui.demoStepFilter), t(ui.demoStepProduct)]}
+      steps={isGG ? [t(ui.demoStepBag), t(ui.demoStepCheckout), t(ui.demoStepOrder)] : [t(ui.demoStepBrowse), t(ui.demoStepFilter), t(ui.demoStepProduct)]}
       step={step}
       caption={t(isGG ? ui.demoCaptionGG : ui.demoCaptionBB)}
     >

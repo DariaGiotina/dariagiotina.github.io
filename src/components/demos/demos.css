@@ -89,10 +89,7 @@
 .bs .alert { position: relative; padding: 9px 12px; margin: 6px 0 0; border: 1px solid transparent; border-radius: 6px; font-size: 12.5px; }
 .bs .alert-success { color: #0a3622; background: #d1e7dd; border-color: #a3cfbb; }
 .bs .alert-danger { color: #58151c; background: #f8d7da; border-color: #f1aeb5; }
-.bs .alert-info { color: #055160; background: #cff4fc; border-color: #9eeaf9; margin: 12px 0; }
-.bs .alert-info hr { border-top-color: rgba(5, 81, 96, 0.2); margin: 8px 0; }
 .bs .alert p { margin-bottom: 4px; }
-.bs .bs-link { margin: 10px 0 0 !important; color: var(--bs-primary); font-size: 12.5px; }
 .bs .bs-tip { font-size: 11.5px; color: var(--bs-muted); margin: 2px 0 6px; }
 
 .bs-dates { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 12px; }
@@ -114,51 +111,14 @@
 .bs-legend .reserved::before { background: #f8d7da; }
 .bs-legend .buffer::before { background: #fff3cd; }
 .bs-legend .available::before { background: #d4edda; }
-.bs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-.bs-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; border: 1px solid var(--bs-border); border-radius: 4px; padding: 6px 8px; }
-.bs .form-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; }
-.bs .form-check input { width: 14px; height: 14px; accent-color: var(--bs-primary); margin: 0; }
 .bs-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .bs-pop { animation: bs-pop 0.35s var(--ease); }
 @keyframes bs-pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
 
-.bs-app { min-height: 500px; background: #f8f9fa; }
-.bs-nav { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 9px 14px; background: #212529; color: rgba(255, 255, 255, 0.55); font-size: 12.5px; }
-.bs-nav > b { color: #fff; font-weight: 400; font-size: 15px; white-space: nowrap; }
-.bs-nav__links { display: flex; gap: 12px; }
-.bs-nav__links a.on { color: #fff; }
-.bs-nav__right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.bs-user { color: #f8f9fa; white-space: nowrap; }
-.bs-drop { position: relative; }
-.bs-drop .btn { position: relative; }
-.bs .badge { display: inline-block; padding: 2px 6px; font-size: 10px; font-weight: 700; line-height: 1.2; color: #fff; border-radius: 999px; background: #dc3545; }
-.bs-drop .badge { position: absolute; top: -6px; right: -6px; }
-.bs .badge.bg-success { background: #198754; border-radius: 4px; }
-.bs-menu { position: absolute; right: 0; top: calc(100% + 6px); width: 270px; background: #fff; color: #212529; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 6px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); padding: 6px 0; animation: bs-pop 0.2s var(--ease); }
-.bs-menu__head { display: flex; justify-content: space-between; padding: 4px 12px 6px; font-size: 11.5px; color: var(--bs-muted); }
-.bs-menu__head button { border: 0; background: none; color: var(--bs-primary); font-size: 11.5px; padding: 0; text-decoration: underline; }
-.bs-menu__item { padding: 6px 12px; }
-.bs-menu__item.unread { font-weight: 700; }
-.bs-menu__item small { display: block; }
-.content-area { padding: 18px; }
-.bs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }
-.bs .stat-card { background: #fff; border-left: 4px solid; border-radius: 8px; padding: 10px 12px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
-.bs .stat-card small { display: block; color: var(--bs-muted); font-size: 11px; }
-.bs .stat-card b { font-size: 18px; font-weight: 700; }
-.bs .stat-card.expense { border-left-color: #dc3545; }
-.bs .stat-card.balance { border-left-color: #007bff; }
-.bs .stat-card.members { border-left-color: #6f42c1; }
-.bs .table-container { border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); background: #fff; margin-bottom: 10px; }
-.bs table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.bs th { text-align: left; font-weight: 600; padding: 8px 10px; background: #212529; color: #fff; }
-.bs td { padding: 8px 10px; border-top: 1px solid var(--bs-border); }
 
 @container demo (max-width: 560px) {
-  .bs-dates, .bs-row { grid-template-columns: 1fr; }
+  .bs-dates { grid-template-columns: 1fr; }
   .bs-card { padding: 18px 16px; }
-  .bs-nav { flex-wrap: wrap; }
-  .bs-nav__links, .bs-user { display: none; }
-  .bs-stats { grid-template-columns: 1fr 1fr; }
 }
 
 /* ==========================================================================
@@ -236,13 +196,6 @@
 .gg .free-shipping { color: #10b981 !important; font-weight: 600 !important; }
 .gg .summary-total { border-top: 2px solid var(--pink-200); margin-top: 6px; padding-top: 8px; font-size: 13px; }
 .gg .summary-total span { color: var(--dark) !important; font-weight: 700 !important; }
-.gg .coupon-form { display: flex; gap: 6px; margin: 10px 0 4px; }
-.gg .coupon-form input { flex: 1; min-width: 0; padding: 6px 10px; border: 1.5px solid var(--pink-200); border-radius: 50px; font: inherit; font-size: 11px; background: #fff; text-transform: uppercase; }
-.gg .coupon-form input::placeholder { text-transform: none; }
-.gg .coupon-form input:focus { outline: 0; border-color: var(--pink-400); box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15); }
-.gg .gg-msg { font-size: 10.5px; margin: 2px 0 4px; }
-.gg .gg-msg.good { color: green; }
-.gg .gg-msg.bad { color: red; }
 .gg .gg-checkout { width: 100%; margin-top: 10px; padding: 9px 8px; white-space: nowrap; letter-spacing: 0; }
 .gg .continue-shopping { display: block; width: 100%; margin-top: 8px; border: 0; background: none; color: var(--pink-600); font-size: 10.5px; font-weight: 500; text-align: center; }
 .gg-done { text-align: center; padding: 34px 26px; animation: bs-pop 0.4s var(--ease); }
@@ -337,3 +290,31 @@ button.chip:hover { background: var(--blush-100); }
   .bb .product-detail { grid-template-columns: 1fr; }
   .bb .product-detail__media { max-width: 200px; }
 }
+
+/* ==========================================================================
+   Portfolio retone: keep each app's layout, soften its colours to the page palette
+   (linen #F3EDEA, mauve #7A3450) so the demos sit calmly next to the text.
+   ========================================================================== */
+.bs { --bs-primary: #7a3450; }
+.bs-ext { background: linear-gradient(160deg, #f3edea 0%, #e9dcdb 100%); }
+.bs-card { box-shadow: 0 10px 30px rgba(60, 35, 45, 0.08); border: 1px solid #ece2e0; }
+.bs .btn-primary:hover:not(:disabled) { background: #5e2740; border-color: #5e2740; }
+.bs .form-select:focus, .bs .form-control:focus { border-color: #c9a3b0; box-shadow: 0 0 0 3px rgba(122, 52, 80, 0.18); }
+.bs .calendar-day.reserved, .bs-legend .reserved::before { background-color: #efd9dd; }
+.bs .calendar-day.buffer, .bs-legend .buffer::before { background-color: #f5ecd9; }
+.bs .calendar-day.available, .bs-legend .available::before { background-color: #e4eee7; }
+.bs .calendar-day:not(:disabled):hover { box-shadow: inset 0 0 0 2px rgba(122, 52, 80, 0.45); }
+.bs .calendar-day.sel { background: #7a3450; border-color: #7a3450; color: #fff; }
+.bs .calendar-day.sel.reserved, .bs .calendar-day.sel.buffer { background: #b4574b; border-color: #b4574b; }
+.bs .text-success { color: #3f6b52; }
+.bs .alert-success { color: #2f5a43; background: #e4eee7; border-color: #c9ddcf; }
+.bs .alert-danger { color: #7a2e3a; background: #f3e0e2; border-color: #e5c3c8; }
+
+.gg { --pink-50: #fbf6f5; --pink-100: #f4e9e9; --pink-200: #e8d6d9; --pink-300: #d7bcc2; --pink-400: #b98a96; --pink-500: #9b4d66; --pink-600: #7a3450; --pink-700: #5e2740; --rose-gold: #a87a7e; --cream: #fbf8f6;
+  --sh-sm: 0 1px 3px rgba(60, 35, 45, 0.06); --sh-md: 0 4px 14px rgba(60, 35, 45, 0.08); --sh-lg: 0 10px 30px rgba(60, 35, 45, 0.1); }
+.gg-announce { background: #7a3450; letter-spacing: 1px; }
+.gg .badge-sale { background: #b4574b; }
+.gg .add-to-cart, .gg .btn-primary { background: var(--pink-600); box-shadow: none; }
+.gg .add-to-cart:hover, .gg .btn-primary:hover:not(:disabled) { background: var(--pink-700); box-shadow: 0 4px 12px rgba(122, 52, 80, 0.2); }
+.gg .add-to-cart.ok { background: #4e7a62; box-shadow: none; }
+.gg .free-shipping { color: #4e7a62 !important; }
